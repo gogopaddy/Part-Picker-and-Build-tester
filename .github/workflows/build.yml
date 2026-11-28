@@ -1,0 +1,27 @@
+name: Build Windows App
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install customtkinter pyinstaller
+      - name: Build executables
+        run: |
+          pyinstaller --noconfirm --windowed --collect-all customtkinter --name "PC-Part-Picker" app.py
+          pyinstaller --noconfirm --windowed --collect-all customtkinter --name "Steam-Game-Checker" game_checker.py
+      - name: Upload Windows Zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: PC-Part-Picker-Windows
+          path: |
+            dist/PC-Part-Picker
+            dist/Steam-Game-Checker
