@@ -8,8 +8,8 @@ jobs:
   build-windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Install dependencies
@@ -19,7 +19,7 @@ jobs:
           pyinstaller --noconfirm --windowed --collect-all customtkinter --name "PC-Part-Picker" app.py
           pyinstaller --noconfirm --windowed --collect-all customtkinter --name "Steam-Game-Checker" game_checker.py
       - name: Upload Windows Zip
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: PC-Part-Picker-Windows
           path: |
